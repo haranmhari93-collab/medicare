@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" defer src="js/app.js"></script>
+  <script type="module" defer src="js/nav.js"></script>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Dashboard</a></li>
+        <li><a href="pages/patients.html">Patients</a></li>
+        <li><a href="pages/doctors.html">Doctors</a></li>
+        <li><a href="pages/appointments.html">Appointments</a></li>
+        <li><a href="pages/billing.html">Billing</a></li>
+        <li><a href="pages/reports.html">Reports</a></li>
+        <li><a href="pages/pricelist.html">Price list</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Admin Dashboard</h1>
+      <p>Today's hospital overview</p>
+    </header>
+
+    <div class="quick-actions">
+        <a class="btn" href="pages/patients.html">+ Add patient</a>
+        <a class="btn btn-light" href="pages/appointments.html">Book appointment</a>
+        <a class="btn btn-light" href="pages/billing.html">Generate bill</a>
+    </div>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <h3>Total patients</h3>
+        <p id="totalPatients">0</p>
+      </article>
+      <article class="stat-card">
+        <h3>Total doctors</h3>
+        <p id="totalDoctors">0</p>
+      </article>
+      <article class="stat-card">
+        <h3>Today's appointments</h3>
+        <p id="todayAppointments">0</p>
+      </article>
+      <article class="stat-card">
+        <h3>Completed appointments</h3>
+        <p id="completedAppointments">0</p>
+      </article>
+      <article class="stat-card">
+        <h3>Pending appointments</h3>
+        <p id="pendingAppointments">0</p>
+      </article>
+      <article class="stat-card">
+        <h3>Total revenue</h3>
+        <p id="totalRevenue">₹0</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Recent patient registrations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Name</th>
+            <th>Registration date</th>
+          </tr>
+        </thead>
+        <tbody id="recentPatients">
+          <tr>
+            <td colspan="3">No patients registered yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Upcoming appointments</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date and time</th>
+          </tr>
+        </thead>
+        <tbody id="upcomingAppointments">
+          <tr>
+            <td colspan="3">No upcoming appointments</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Reports</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+   <script type="module" defer src="../js/nav.js"></script>
+  <script type="module" defer src="../js/reports.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="billing.html">Billing</a></li>
+        <li><a href="reports.html" class="active">Reports</a></li>
+        <li><a href="pricelist.html">Price list</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Reports</h1>
+      <p>Hospital analytics</p>
+    </header>
+
+    <div>
+      <button type="button" class="btn btn-light" id="exportExcel">⬇ Download Excel</button>
+      <button type="button" class="btn btn-light" id="exportPdf">⬇ Download PDF</button>
+    </div>
+
+    <section class="kpi-grid">
+      <article class="kpi">
+        <h3>Paid revenue</h3>
+        <p id="paidRevenue">₹0.00</p>
+      </article>
+      <article class="kpi">
+        <h3>Unpaid amount</h3>
+        <p id="unpaidAmount">₹0.00</p>
+      </article>
+      <article class="kpi">
+        <h3>Total bills</h3>
+        <p id="totalBills">0</p>
+      </article>
+      <article class="kpi">
+        <h3>Average bill</h3>
+        <p id="averageBill">₹0.00</p>
+      </article>
+    </section>
+
+    <div class="report-grid">
+      <section class="panel">
+        <h2>Appointments by status</h2>
+        <div id="statusChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Paid revenue by doctor</h2>
+        <div id="doctorChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Paid revenue by category (before GST)</h2>
+        <div id="categoryChart"></div>
+      </section>
+      <section class="panel">
+        <h2>GST collected (paid bills)</h2>
+        <div id="gstChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Patients by gender</h2>
+        <div id="genderChart"></div>
+      </section>
+      <section class="panel">
+        <h2>Patients by blood group</h2>
+        <div id="bloodChart"></div>
+      </section>
+    </div>
+
+    <section class="panel table-wrap">
+      <h2>Today's patients and fees</h2>
+      <p class="muted-text" id="todaySummary"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Bill ID</th><th>Patient</th><th>Doctor</th>
+            <th>Treatment</th><th>GST</th><th>Fee (total)</th><th>Payment</th>
+          </tr>
+        </thead>
+        <tbody id="todayRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+ 
+</body>
+</html>

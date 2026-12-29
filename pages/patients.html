@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Patients</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" defer src="../js/patients.js"></script>
+  <script type="module" defer src="../js/nav.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="patients.html" class="active">Patients</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="billing.html">Billing</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="pricelist.html">Price list</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Patients</h1>
+      <p>Register and manage patients</p>
+    </header>
+
+    <button type="button" class="btn" id="openForm">+ Add Patient</button>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search name, ID or phone" aria-label="Search patients">
+        <select id="genderFilter" aria-label="Filter by gender">
+          <option value="">All genders</option>
+          <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+        <select id="bloodFilter" aria-label="Filter by blood group">
+          <option value="">All blood groups</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+        <select id="sortBy" aria-label="Sort patients">
+          <option value="newest">Newest first</option>
+          <option value="name">Name A-Z</option>
+          <option value="age">Age low to high</option>
+        </select>
+    </div>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+            <th>Phone</th><th>Blood</th><th>Registered</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientRows"></tbody>
+      </table>
+    </section>
+
+    <dialog id="patientDialog">
+      <form id="patientForm" novalidate>
+        <h2 id="formTitle">New patient</h2>
+        <label>Full name <input name="name"></label>
+        <label>Age <input name="age" type="number"></label>
+        <label>Gender
+          <select name="gender">
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </label>
+        <label>Phone <input name="phone" type="tel" maxlength="10"></label>
+        <label>Email <input name="email" type="email"></label>
+        <label>Address <textarea name="address" rows="2"></textarea></label>
+        <label>Blood group
+          <select name="bloodGroup">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </label>
+        <p class="error" id="formError" role="alert"></p>
+        <button type="submit" class="btn">Save</button>
+        <button type="button" class="btn btn-light" id="closeForm">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="viewDialog">
+        <h2>Patient details</h2>
+        <dl id="patientDetails"></dl>
+        <button type="button" class="btn" id="closeView">Close</button>
+    </dialog>
+  </main>
+</body>
+</html>

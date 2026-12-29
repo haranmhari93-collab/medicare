@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Price list</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+    <script type="module" src="../js/nav.js"></script>
+    <script type="module" src="../js/pricelist.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="billing.html">Billing</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Price list</h1>
+      <p>Fixed rates used in Billing. Changes apply to new bills only.</p>
+    </header>
+
+    <button type="button" class="btn" id="openForm">+ Add item</button>
+    <button type="button" class="btn btn-light" id="resetPrices">Reset to default prices</button>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search item" aria-label="Search items">
+      <select id="categoryFilter" aria-label="Filter by category"></select>
+    </div>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Item</th><th>Price</th><th>GST</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="itemRows"></tbody>
+      </table>
+    </section>
+
+    <dialog id="itemDialog">
+      <form id="itemForm" novalidate>
+        <h2 id="formTitle">New item</h2>
+        <label>Category <select name="category" id="categoryField"></select></label>
+        <label>Item name <input name="name" maxlength="60"></label>
+        <label>Price (₹) <input name="price" type="number" min="1" step="0.01"></label>
+        <label id="gstField">GST rate <select name="gstRate" id="gstSelect"></select></label>
+        <label id="icuField" class="check-row" hidden>
+          <input type="checkbox" name="icu"> ICU / critical care bed (always GST exempt)
+        </label>
+        <p class="muted-text" id="gstNote"></p>
+        <p class="error" id="formError" role="alert"></p>
+        <button type="submit" class="btn">Save</button>
+        <button type="button" class="btn btn-light" id="closeForm">Cancel</button>
+      </form>
+    </dialog>
+  </main>
+
+</body>
+</html>

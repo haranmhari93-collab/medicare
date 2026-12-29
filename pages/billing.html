@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Billing</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" defer src="../js/nav.js"></script>
+  <script type="module" defer src="../js/billing.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="billing.html" class="active">Billing</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="pricelist.html">Price list</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Billing</h1>
+      <p>Generate bills, invoices and exports</p>
+    </header>
+
+    <button type="button" class="btn" id="openForm">+ Generate Bill</button>
+    <button type="button" class="btn btn-light" id="exportExcel">⬇ Excel</button>
+    <button type="button" class="btn btn-light" id="exportPdf">⬇ PDF</button>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bill ID</th><th>Patient</th><th>Doctor</th><th>Date</th>
+            <th>Total</th><th>Payment</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="billRows"></tbody>
+      </table>
+    </section>
+
+    <dialog id="billDialog">
+      <form id="billForm" novalidate>
+        <h2>Generate bill</h2>
+
+        <label>Completed appointment
+          <select name="appointmentId" id="appointmentSelect"></select>
+        </label>
+        <p class="attend-box" id="attendInfo">Only completed appointments are listed here.</p>
+        <label>Doctor's notes (from the consultation, cannot be edited)
+          <textarea id="doctorNotesView" rows="3" readonly
+            placeholder="Select an appointment to see the doctor's notes"></textarea>
+        </label>
+
+        <fieldset class="picker">
+          <legend>Add tests, treatment, medicines or bed stay</legend>
+          <div class="picker-row">
+            <select id="categorySelect" aria-label="Category"></select>
+            <select id="itemSelect" aria-label="Item"></select>
+            <input id="qtyInput" type="number" min="1" max="999" value="1" aria-label="Quantity or days">
+            <button type="button" class="btn" id="addItem">Add</button>
+          </div>
+          <p class="muted-text" id="gstHint"></p>
+          <p class="muted-text">Rates are fixed here. To change a price, use the <a href="pricelist.html">Price list</a>.</p>
+        </fieldset>
+
+        <div class="table-wrap">
+          <table class="bill-table">
+            <thead>
+              <tr><th>Item</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th><th></th></tr>
+            </thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+        </div>
+
+        <label>Discount (%)
+          <input name="discountPercent" type="number" min="0" max="100" value="0">
+        </label>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="notes-box">
+          <strong>Doctor's notes</strong>
+          <p id="invoiceNotes"></p>
+        </div>
+
+        <p class="error" id="formError" role="alert"></p>
+        <button type="submit" class="btn">Save bill</button>
+        <button type="button" class="btn btn-light" id="closeForm">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="invoiceDialog">
+      <h2>MediCare Invoice</h2>
+      <p id="invoiceMeta" class="muted-text"></p>
+      <div id="invoiceInfo" class="invoice-info"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th></tr>
+          </thead>
+          <tbody id="invoiceItems"></tbody>
+        </table>
+      </div>
+      <div class="summary" id="invoiceSummary"></div>
+      <p class="muted-text">Demo invoice with fictional data.</p>
+      <button type="button" class="btn" id="printInvoice">Print</button>
+      <button type="button" class="btn btn-light" id="downloadInvoice">⬇ PDF</button>
+      <button type="button" class="btn btn-light" id="closeInvoice">Close</button>
+    </dialog>
+  </main>
+
+  <!-- Libraries: normal scripts, module scripts-ku MUNNADI irukkanum -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+
+/* ===== Laptop (1100px and below) ===== */
+@media (max-width: 1100px) {
+
+	.stats-grid,
+	.kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.report-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.toolbar {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.toolbar input[type="search"] {
+		grid-column: span 2;
+	}
+
+	.main-content {
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+
+	.panel {
+		min-width: 0;
+	}
+
+	/* Buttons */
+
+	.btn,
+	.action {
+		padding: 11px 18px;
+		font-size: 14px;
+		min-height: 42px;
+	}
+
+	.quick-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+}
+
+
+/* ===== Tablet (900px and below) ===== */
+@media (max-width: 900px) {
+
+	.mobile-bar {
+		position: sticky;
+		top: 0;
+		z-index: 300;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 16px;
+		background: var(--surface);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.mobile-brand {
+		font-size: 18px;
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	/* Hamburger Button */
+
+	.burger {
+		display: grid;
+		place-content: center;
+		gap: 5px;
+		width: 44px;
+		height: 44px;
+		flex-shrink: 0;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--surface);
+		cursor: pointer;
+	}
+
+	.burger span {
+		display: block;
+		width: 20px;
+		height: 2px;
+		border-radius: 2px;
+		background: var(--ink);
+		transition: transform 0.25s ease, opacity 0.2s ease;
+	}
+
+	body.menu-open .burger span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	body.menu-open .burger span:nth-child(2) {
+		opacity: 0;
+	}
+
+	body.menu-open .burger span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	/* Sidebar */
+
+	.sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		z-index: 400;
+		width: min(290px, 86vw);
+		overflow-y: auto;
+		transform: translateX(-100%);
+		visibility: hidden;
+		transition: transform 0.3s ease, visibility 0s linear 0.3s;
+	}
+
+	body.menu-open .sidebar {
+		transform: translateX(0);
+		visibility: visible;
+		box-shadow: 0 0 40px rgba(15, 27, 45, 0.25);
+		transition-delay: 0s;
+	}
+
+	/* Backdrop */
+
+	.backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 350;
+		display: block;
+		background: rgba(15, 27, 45, 0.5);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+	}
+
+	body.menu-open .backdrop {
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s;
+	}
+
+	body.menu-open {
+		overflow: hidden;
+	}
+
+	/* Main Content */
+
+	.main-content {
+		margin-left: 0;
+		width: 100%;
+		padding: 22px 20px 40px;
+	}
+
+	.topbar {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.topbar h1 {
+		font-size: 24px;
+	}
+
+	/* Buttons */
+
+	.btn,
+	.action {
+		padding: 11px 16px;
+		font-size: 14px;
+		min-height: 42px;
+	}
+
+	.quick-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.quick-actions .btn {
+		flex: 1 1 auto;
+		width: auto;
+	}
+
+}
+
+
+/* ===== Mobile (600px and below) ===== */
+@media (max-width: 600px) {
+
+	.main-content {
+		padding: 18px 14px 30px;
+	}
+
+	.topbar h1 {
+		font-size: 21px;
+	}
+
+	.topbar p {
+		font-size: 13px;
+	}
+
+	/* Statistics Cards */
+
+	.stats-grid,
+	.kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.stat-card,
+	.kpi {
+		padding: 14px;
+		min-width: 0;
+	}
+
+	.stat-card p {
+		font-size: clamp(20px, 5vw, 26px);
+	}
+
+	.kpi p {
+		font-size: clamp(18px, 4.5vw, 22px);
+	}
+
+	.stat-card h3,
+	.kpi h3 {
+		font-size: 13px;
+	}
+
+	/* Toolbar */
+
+	.toolbar {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.toolbar input[type="search"] {
+		grid-column: span 1;
+	}
+
+	.toolbar input,
+	.toolbar select {
+		width: 100%;
+		min-width: 0;
+	}
+
+	/* Panels */
+
+	.panel {
+		padding: 16px;
+		border-radius: 12px;
+	}
+
+	/* Tables */
+
+	.table-wrap {
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.table-wrap table {
+		min-width: 560px;
+		white-space: nowrap;
+	}
+
+	th,
+	td {
+		padding: 11px 12px;
+		font-size: 13px;
+	}
+
+	/* Buttons */
+
+	.btn,
+	.action {
+		width: 100%;
+		min-height: 44px;
+		padding: 12px 14px;
+		font-size: 14px;
+		text-align: center;
+		justify-content: center;
+	}
+
+	.quick-actions {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.quick-actions .btn {
+		width: 100%;
+	}
+
+	/* Form Controls */
+
+	input,
+	select,
+	textarea {
+		width: 100%;
+		max-width: 100%;
+		font-size: 16px;
+	}
+
+	#statusFilter {
+		display: block;
+		width: 100%;
+		margin-bottom: var(--gap);
+	}
+
+	/* Bar Chart Rows */
+
+	.bar-row {
+		grid-template-columns: 75px minmax(0, 1fr) 65px;
+		gap: 8px;
+		font-size: 12px;
+	}
+
+	/* Picker */
+
+	.picker-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	#categorySelect,
+	#itemSelect {
+		grid-column: span 2;
+	}
+
+}
+
+
+/* ===== Small Phones (400px and below) ===== */
+@media (max-width: 400px) {
+
+	.main-content {
+		padding: 14px 10px 25px;
+	}
+
+	.stats-grid,
+	.kpi-grid {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.stat-card,
+	.kpi {
+		padding: 14px;
+	}
+
+	.topbar h1 {
+		font-size: 19px;
+	}
+
+	.panel {
+		padding: 12px;
+	}
+
+	.mobile-brand {
+		font-size: 16px;
+	}
+
+	.bar-row {
+		grid-template-columns: 65px minmax(0, 1fr) 55px;
+		gap: 6px;
+	}
+
+	/* Buttons */
+
+	.btn,
+	.action {
+		width: 100%;
+		min-height: 42px;
+		padding: 10px 12px;
+		font-size: 13px;
+	}
+
+	.quick-actions {
+		gap: 8px;
+	}
+
+}
+
+
+/* ===== Extra Small Phones (350px and below) ===== */
+@media (max-width: 350px) {
+
+	.main-content {
+		padding-left: 8px;
+		padding-right: 8px;
+	}
+
+	.stats-grid,
+	.kpi-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.panel {
+		padding: 10px;
+	}
+
+	.burger {
+		width: 40px;
+		height: 40px;
+	}
+
+	.mobile-bar {
+		padding: 8px 10px;
+		gap: 8px;
+	}
+
+	/* Buttons */
+
+	.btn,
+	.action {
+		width: 100%;
+		min-height: 40px;
+		padding: 9px 10px;
+		font-size: 12px;
+		border-radius: 8px;
+	}
+
+	.quick-actions {
+		gap: 8px;
+	}
+
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Appointments</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script type="module" defer src="../js/appointments.js"></script>
+  <script type="module" defer src="../js/nav.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">MediCare</h2>
+    <p>Hospital Management</p>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Dashboard</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html" class="active">Appointments</a></li>
+        <li><a href="billing.html">Billing</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="pricelist.html">Price list</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1>Appointments</h1>
+      <p>Book and track appointments</p>
+    </header>
+
+    <button type="button" class="btn" id="openForm">+ Book Appointment</button>
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="">All status</option>
+      <option>Pending</option><option>Approved</option>
+      <option>Completed</option><option>Cancelled</option>
+    </select>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th>
+            <th>Time</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentRows"></tbody>
+      </table>
+    </section>
+
+    <dialog id="appointmentDialog">
+      <form id="appointmentForm" novalidate>
+        <h2>Book appointment</h2>
+        <label>Patient <select name="patientId" id="patientSelect"></select></label>
+        <label>Doctor <select name="doctorId" id="doctorSelect"></select></label>
+        <label>Date <input type="date" name="date" id="dateInput"></label>
+        <label>Time slot
+          <select name="time">
+            <option value="">Select</option>
+            <option>09:00</option><option>09:30</option><option>10:00</option>
+            <option>10:30</option><option>11:00</option><option>11:30</option>
+            <option>16:00</option><option>16:30</option><option>17:00</option>
+          </select>
+        </label>
+        <p class="error" id="formError" role="alert"></p>
+        <button type="submit" class="btn">Book</button>
+        <button type="button" class="btn btn-light" id="closeForm">Close</button>
+      </form>
+    </dialog>
+
+    <dialog id="notesDialog">
+      <form id="notesForm" novalidate>
+        <h2>Doctor's notes</h2>
+        <p class="muted-text" id="notesInfo"></p>
+        <label>Instructions for the patient
+          <textarea id="doctorNotes" name="notes" rows="6" maxlength="500"
+            placeholder="e.g. Viral fever. Take rest, drink water, blood test tomorrow. Review after 3 days."></textarea>
+        </label>
+        <p class="muted-text"><span id="notesCount">0</span>/500</p>
+        <button type="submit" class="btn">Submit</button>
+        <button type="button" class="btn btn-light" id="closeNotes">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="codeDialog">
+      <form id="codeForm" novalidate>
+        <h2>Enter doctor code</h2>
+        <p class="muted-text" id="codeInfo"></p>
+        <label>Doctor code
+          <input id="doctorCode" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+        </label>
+        <p class="error" id="codeError" role="alert"></p>
+        <button type="submit" class="btn">Verify and complete</button>
+        <button type="button" class="btn btn-light" id="closeCode">Cancel</button>
+      </form>
+    </dialog>
+  </main>
+
+</body>
+</html>
